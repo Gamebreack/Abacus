@@ -38,7 +38,7 @@ repos:
         stages: [pre-commit]
 
       - id: validate
-        name: validator (progress-display frontmatter, links)
+        name: validator (progress-display frontmatter, links, bars)
         entry: python3 scripts/validate.py
         language: system
         pass_filenames: false

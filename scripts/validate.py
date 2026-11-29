@@ -5,6 +5,7 @@ Checks:
   frontmatter  SKILL.md has a name equal to its folder and a description; values are strict YAML
                (a plain scalar may not contain ": " or start with an indicator character).
   links        every relative Markdown link in tracked files resolves.
+  bars         every example header bar is 20 cells and matches its done/total and percent.
 
 Usage: python3 scripts/validate.py [--root PATH]
 Exit status is 0 when every check passes, 1 otherwise.
@@ -133,10 +134,40 @@ def check_links(root: Path) -> list[str]:
                 errors.append(f"{rel}: broken link {target}")
     return errors
 
+BAR_RE = re.compile(r"(\d+)/(\d+) \S+ \[([^\]]*)\] (\d+)%")
+
+
+def half_up(done: int, total: int, scale: int) -> int:
+    return (done * scale * 2 + total) // (total * 2)
+
+
+def check_bars(root: Path) -> list[str]:
+    """Every example header bar is 20 cells and matches its done/total and percent."""
+    errors = []
+    for rel in (SKILL, Path("README.md")):
+        bars = BAR_RE.findall(read(root, rel))
+        if rel == SKILL and not bars:
+            errors.append(f"{rel}: no example header bar found")
+        for done_s, total_s, bar, pct_s in bars:
+            done, total, pct = int(done_s), int(total_s), int(pct_s)
+            where = f"{rel}: {done}/{total}"
+            if len(bar) != 20 or set(bar) - set("\u2588\u2591"):
+                errors.append(f"{where}: bar must be exactly 20 cells of \u2588 and \u2591")
+                continue
+            filled = bar.count("\u2588")
+            want = half_up(done, total, 20) if total else 0
+            if filled != want or bar != "\u2588" * filled + "\u2591" * (20 - filled):
+                errors.append(f"{where}: expected {want} filled cells first, found {filled}")
+            want_pct = half_up(done, total, 100) if total else 0
+            if pct != want_pct:
+                errors.append(f"{where}: expected {want_pct}%, found {pct}%")
+    return errors
+
 
 CHECKS = [
     ("frontmatter", check_frontmatter),
     ("links", check_links),
+    ("bars", check_bars),
 ]
 
 
