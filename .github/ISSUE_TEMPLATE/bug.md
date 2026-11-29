@@ -1,6 +1,6 @@
 ---
 name: Bug
-about: The progress-display skill or validator did not work as documented
+about: The abacus skill or validator did not work as documented
 labels: ""
 ---
 

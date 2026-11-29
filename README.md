@@ -4,9 +4,9 @@
 [![License: MIT](https://img.shields.io/github/license/Gamebreack/Abacus)](LICENSE)
 [![Validate](https://github.com/Gamebreack/Abacus/actions/workflows/validate.yml/badge.svg)](https://github.com/Gamebreack/Abacus/actions/workflows/validate.yml)
 
-Abacus holds `progress-display`, an optional Agent Skill for long, multi-step agent work, where it is easy to lose track of where the whole job stands. During multi-step work the agent ends every status message with a small progress block, so one glance at the bottom of the message tells you how far along things are and what is still open.
+Abacus holds `abacus`, an optional Agent Skill for long, multi-step agent work, where it is easy to lose track of where the whole job stands. During multi-step work the agent ends every status message with a small progress block, so one glance at the bottom of the message tells you how far along things are and what is still open.
 
-> **Status:** v0.1.0 is the first release. See [CHANGELOG.md](CHANGELOG.md).
+> **Status:** v0.2.0 is the current release. See [CHANGELOG.md](CHANGELOG.md).
 
 ## What you get
 
@@ -19,7 +19,7 @@ Abacus holds `progress-display`, an optional Agent Skill for long, multi-step ag
 
 ## What it looks like
 
-A status message opens with the bottom line, then ends with the block. Sample output; the exact format and bar math live in the skill, and the validator checks this sample against them: [SKILL.md](skills/progress-display/SKILL.md#2-format).
+A status message opens with the bottom line, then ends with the block. Sample output; the exact format and bar math live in the skill, and the validator checks this sample against them: [SKILL.md](skills/abacus/SKILL.md#2-format).
 
 ```
 4/7 steps [███████████░░░░░░░░░] 57% · Verifying
@@ -63,11 +63,11 @@ flowchart LR
 
 ## Install
 
-The skill follows the [Agent Skills](https://agentskills.io) format: a folder with a `SKILL.md`. Put `skills/progress-display/` wherever your host discovers skills, or give `SKILL.md` to an agent directly.
+The skill follows the [Agent Skills](https://agentskills.io) format: a folder with a `SKILL.md`. Put `skills/abacus/` wherever your host discovers skills, or give `SKILL.md` to an agent directly.
 
 ```bash
-git clone --branch v0.1.0 --depth 1 https://github.com/Gamebreack/Abacus.git
-# then copy or symlink Abacus/skills/progress-display into your host's skills directory
+git clone --branch v0.2.0 --depth 1 https://github.com/Gamebreack/Abacus.git
+# then copy or symlink Abacus/skills/abacus into your host's skills directory
 ```
 
 ### With MAO
@@ -76,13 +76,13 @@ git clone --branch v0.1.0 --depth 1 https://github.com/Gamebreack/Abacus.git
 
 ## Works well with
 
-It pairs well with `session-modes` ([Janus](https://github.com/Gamebreack/Janus)) and `item-report` ([Herald](https://github.com/Gamebreack/Herald)), but needs neither.
+It pairs well with `janus` ([Janus](https://github.com/Gamebreack/Janus)) and `herald` ([Herald](https://github.com/Gamebreack/Herald)), but needs neither.
 
 ## Repository layout
 
 | Path | What |
 |---|---|
-| `skills/progress-display/SKILL.md` | the skill |
+| `skills/abacus/SKILL.md` | the skill |
 | `scripts/validate.py`, `tests/` | standard-library validator and its tests |
 | `flow-map.md` | the flow, three diagrams |
 
