@@ -19,7 +19,7 @@ Abacus holds `progress-display`, an optional Agent Skill for long, multi-step ag
 
 ## What it looks like
 
-A status message opens with the bottom line, then ends with the block. Sample output; the exact format and bar math live in the skill: [SKILL.md](skills/progress-display/SKILL.md#2-format).
+A status message opens with the bottom line, then ends with the block. Sample output; the exact format and bar math live in the skill, and the validator checks this sample against them: [SKILL.md](skills/progress-display/SKILL.md#2-format).
 
 ```
 4/7 steps [███████████░░░░░░░░░] 57% · Verifying
