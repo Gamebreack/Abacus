@@ -1,6 +1,6 @@
 # Abacus — repo rules
 
-This repo holds the `progress-display` Agent Skill (ending status messages with a progress block: a header bar plus a ✓ ● ○ checklist) and a standard-library validator for it. The skill is currently a stub.
+This repo holds the `progress-display` Agent Skill (ending status messages with a progress block: a header bar plus a ✓ ● ○ checklist) and a standard-library validator for it. The skill is written but not released yet.
 
 ## Hard rules
 

@@ -1,10 +1,10 @@
 # Flow map — from a status to a progress block
 
-The path through the `progress-display` skill as its [README](README.md) describes it, from A (agent has a status) to B (reader). The README is the only source, and it lists the parts without an order. The order is not defined until the skill is written, so each part below is joined only to A and B and no stages are chained.
+The path through the `progress-display` skill, from A (agent has a status to send) to B (reader sees the message). The source is `skills/progress-display/SKILL.md`; the [README](README.md) gives the overview.
 
 Renders on GitHub and claude.ai; VS Code needs a Mermaid extension.
 
-> **Status:** draft — not reviewed (no fresh reviewer available when written; not rendered). Only the skill stub exists (`skills/progress-display/SKILL.md`: frontmatter and a placeholder body), so every stage is missing. Nothing else is committed yet.
+> **Status:** reviewed by a fresh agent; not rendered. Every stage below exists in `skills/progress-display/SKILL.md`. There is no code to run: the skill is instructions the agent follows. Nothing is released, and the skill is not wired into `mao-setup`.
 > Lines: solid = exists · red dashed or red band = missing · dotted = optional or read-only · "no code yet" (or "not described") box = missing stage · grey = outside the target · light grey dashed box = side path
 
 ## 1. What happens
@@ -12,61 +12,63 @@ Renders on GitHub and claude.ai; VS Code needs a Mermaid extension.
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"system-ui, -apple-system, Segoe UI, sans-serif","fontSize":"15px","primaryTextColor":"#1b221e","lineColor":"#8a968f","clusterBkg":"transparent","clusterBorder":"#b7c0ba","titleColor":"#5d6962","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":22,"rankSpacing":30,"padding":14,"htmlLabels":true,"subGraphTitleMargin":{"top":6,"bottom":14}}}}%%
 flowchart TD
-    A["<b>Agent has a status</b><br/>a message is about to be sent"]
+    A["<b>Agent has a status</b><br/>during multi-step work"]
     B["<b>Reader</b><br/>sees the message"]
 
-    subgraph F1["Named in the README · order not defined yet"]
-        S1["<b>Block ends every message</b><br/>no code yet"]
-        S2["<b>Header</b><br/>no code yet"]
-        S3["<b>Checklist</b><br/>no code yet"]
-        S4["<b>Header line only</b><br/>no code yet"]
+    subgraph F1["Phase 1 · Decide"]
+        S1["<b>Bottom line first</b><br/>short message, then the block"]
+        S2["<b>Work list or not</b><br/>list known, or a very short reply"]
     end
 
-    %% 0: missing
-    A -->|"in"| S1
-    %% 1: missing
-    A -->|"in"| S2
-    %% 2: missing
-    A -->|"in"| S3
-    %% 3: missing
-    A -->|"in"| S4
-    %% 4: missing
-    S1 -->|"out"| B
-    %% 5: missing
-    S2 -->|"out"| B
-    %% 6: missing
-    S3 -->|"out"| B
-    %% 7: missing
-    S4 -->|"out"| B
+    subgraph F2["Phase 2 · Build the block"]
+        S3["<b>Header</b><br/>done/total, 20-cell bar, percent, state"]
+        S4["<b>Checklist</b><br/>one ✓ ● ○ line per item"]
+        S5["<b>Header line only</b><br/>short reply, no work list"]
+    end
+
+    subgraph F3["Phase 3 · Keep it true"]
+        S6["<b>Stable order</b><br/>update every turn, say list changes"]
+    end
+
+    A -->|"status"| S1
+    S1 -->|"then"| S2
+    S2 -->|"work list"| S3
+    S3 -->|"then"| S4
+    S2 -.->|"no list"| S5
+    S4 -->|"block"| S6
+    S5 -->|"header"| B
+    S6 -->|"message"| B
 
     classDef ext fill:#e7eae8,stroke:#8a968f,color:#1b221e
+    classDef side fill:#f4f5f4,stroke:#b7c0ba,color:#1b221e,stroke-dasharray:4 3
     classDef p1 fill:#dbe8f6,stroke:#4a7fb5,color:#1b221e
+    classDef p2 fill:#fbefd2,stroke:#c3962c,color:#1b221e
+    classDef p3 fill:#d8eee2,stroke:#3f8f68,color:#1b221e
     class A,B ext
-    class S1,S2,S3,S4 p1
-    linkStyle 0,1,2,3,4,5,6,7 stroke:#c0392b,stroke-width:2.5px,stroke-dasharray:6 4
+    class S1,S2 p1
+    class S3,S4 p2
+    class S5 side
+    class S6 p3
 ```
 
-| Stage | In one line |
+| Phase | In one line |
 |---|---|
-| Block ends every message | Also when it asks a question. **No code yet.** |
-| Header | done/total, 20-cell bar, percent, state. **No code yet.** |
-| Checklist | one ✓ ● ○ line per item. **No code yet.** |
-| Header line only | short reply, no work list. **No code yet.** |
+| Decide | End every status message with the block, also one that asks a question or approval; bottom line first, block in a plain code block. |
+| Build the block | Header with bar math (done means verified done), then one ✓ ● ○ line per item; a very short reply gets the header line alone. |
+| Keep it true | Same order each turn; when items are added or dropped, update the total and say so. |
 
 ## 2. Who talks to whom
 
-The skill is meant to instruct the agent; the agent, not the skill, writes and sends the message. Colors here only tell who is who.
+The skill instructs the agent; the agent, not the skill, writes and sends the message. Colors here only tell who is who.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"system-ui, -apple-system, Segoe UI, sans-serif","fontSize":"15px","primaryTextColor":"#1b221e","lineColor":"#8a968f","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":36,"rankSpacing":44,"padding":14,"htmlLabels":true}}}%%
 flowchart TD
-    SK["<b>progress-display</b><br/>stub skill"]
+    SK["<b>progress-display</b><br/>the skill"]
     AG["<b>Agent</b><br/>any host that loads skills"]
     RD["<b>Reader</b><br/>the user"]
 
-    %% 0: missing
     SK -->|"rules"| AG
-    %% 1: missing
     AG -->|"message and block"| RD
 
     classDef ext fill:#e7eae8,stroke:#8a968f,color:#1b221e
@@ -75,7 +77,6 @@ flowchart TD
     class AG ext
     class RD front
     class SK ours
-    linkStyle 0,1 stroke:#c0392b,stroke-width:2.5px,stroke-dasharray:6 4
 ```
 
 ## 3. The life of one status message
@@ -87,22 +88,20 @@ sequenceDiagram
     participant SK as progress-display
     participant AG as Agent
     participant RD as Reader
-    rect rgba(192, 57, 43, 0.10)
-        SK-)AG: rules (missing · stub only)
-        AG->>AG: forms the header and the checklist
-        AG->>RD: sends the message ending with the block
-    end
+    SK-)AG: rules, loaded for a status message
+    AG->>AG: writes the bottom line
+    AG->>AG: counts verified-done items, builds header and checklist
+    AG->>RD: sends the message ending with the block
+    AG->>AG: next turn: updates the block, same order
 ```
-
-All steps are missing: only the stub exists.
 
 ## Where it lives
 
-| Stage | Path |
+| Phase | Path |
 |---|---|
-| All stages | `skills/progress-display/SKILL.md` (stub) |
+| Decide, Build the block, Keep it true | `skills/progress-display/SKILL.md` |
 | Checks | `scripts/validate.py`, `tests/` |
 
 When the flow changes, the map changes in the same PR.
 
-Updated 2026-11-29 · Abacus main (no commits yet)
+Updated 2026-11-29 · Abacus feature/b01-write-skill 0c04c89
