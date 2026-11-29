@@ -86,7 +86,7 @@ class ContentTests(unittest.TestCase):
     def test_readme_sample_drift_fails(self):
         bar = self.readme_bar()
         self.edit(self.README, bar, bar.replace("57%", "58%"))
-        self.assertReports(validate.check_bars, "README.md")
+        self.assertReports(validate.check_bars, "README.md: 4/7: expected 57%")
 
     def test_readme_malformed_header_fails(self):
         bar = self.readme_bar()
@@ -96,3 +96,9 @@ class ContentTests(unittest.TestCase):
     def test_readme_sample_removed_fails(self):
         self.edit(self.README, self.readme_bar(), "Sample removed.")
         self.assertReports(validate.check_bars, "README.md: no example header bar found")
+
+    def test_missing_state_suffix_fails(self):
+        text = (self.root / self.README).read_text(encoding="utf-8")
+        line = next(l for l in text.splitlines() if validate.BAR_RE.search(l))
+        self.edit(self.README, line, line[: line.index("%") + 1])
+        self.assertReports(validate.check_bars, "header-like line")
