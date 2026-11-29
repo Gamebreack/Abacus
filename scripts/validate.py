@@ -145,14 +145,15 @@ def half_up(done: int, total: int, scale: int) -> int:
 
 def check_bars(root: Path) -> list[str]:
     """Every example header bar (SKILL.md and README.md samples) is 20 cells and matches its
-    done/total and percent; SKILL.md must have one; a header-like line that does not parse fails."""
+    done/total and percent; each file must have one; a header-like line that does not parse fails."""
     errors = []
     for rel in BAR_FILES:
         if not (root / rel).is_file():
+            errors.append(f"{rel}: missing; it must hold an example header bar")
             continue
         text = read(root, rel)
         bars = BAR_RE.findall(text)
-        if rel == SKILL and not bars:
+        if not bars:
             errors.append(f"{rel}: no example header bar found")
         if len(CANDIDATE_RE.findall(text)) != len(bars):
             errors.append(f"{rel}: a header-like line does not match the bar format")

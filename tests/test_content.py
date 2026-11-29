@@ -92,3 +92,7 @@ class ContentTests(unittest.TestCase):
         bar = self.readme_bar()
         self.edit(self.README, bar, bar.replace(" 57%", " 57"))
         self.assertReports(validate.check_bars, "header-like line")
+
+    def test_readme_sample_removed_fails(self):
+        self.edit(self.README, self.readme_bar(), "Sample removed.")
+        self.assertReports(validate.check_bars, "README.md: no example header bar found")
