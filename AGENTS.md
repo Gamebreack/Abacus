@@ -5,7 +5,7 @@ This repo holds the `progress-display` Agent Skill (ending status messages with 
 ## Hard rules
 
 - No commits, pushes, tags, releases or remote changes without explicit operator authorization. Workers never commit or push. Before committing, run the pre-commit hooks; never use `--no-verify`.
-- Feature branches merge into a single development branch (`dev`); only `dev` is pushed and PRed to `main`.
+- Maintainers: feature branches merge into a single development branch (`dev`); only `dev` is pushed and PRed to `main`. Outside contributors open the PR from a fork.
 - The skill under `skills/progress-display/` stays host-agnostic: no host, harness, agent-type, model or provider names, and no runner or adapter.
 - The skill name stays lowercase `progress-display` (Agent Skills naming). The project and repository are called Abacus.
 - One home per fact: link instead of copying.
