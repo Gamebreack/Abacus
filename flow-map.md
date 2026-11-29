@@ -1,10 +1,10 @@
 # Flow map — from a status to a progress block
 
-The path through the `progress-display` skill, from A (agent has a status to send) to B (reader sees the message). The source is `skills/progress-display/SKILL.md`; the [README](README.md) gives the overview.
+The path through the `abacus` skill, from A (agent has a status to send) to B (reader sees the message). The source is `skills/abacus/SKILL.md`; the [README](README.md) gives the overview.
 
 Renders on GitHub and claude.ai; VS Code needs a Mermaid extension.
 
-> **Status:** reviewed by a fresh agent; not rendered. Every stage below exists in `skills/progress-display/SKILL.md`. First release: v0.1.0. `mao-setup` offers it as an optional skill once that change lands in MAO; until then, installing it is a manual copy.
+> **Status:** reviewed by a fresh agent; not rendered. Every stage below exists in `skills/abacus/SKILL.md`. Current release: v0.2.0. `mao-setup` offers it as an optional skill once that change lands in MAO; until then, installing it is a manual copy.
 > Lines: solid = exists · red dashed or red band = missing · dotted = optional or read-only · "no code yet" (or "not described") box = missing stage · grey = outside the target · light grey dashed box = side path
 
 ## 1. What happens
@@ -64,7 +64,7 @@ The skill instructs the agent; the agent, not the skill, writes and sends the me
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"system-ui, -apple-system, Segoe UI, sans-serif","fontSize":"15px","primaryTextColor":"#1b221e","lineColor":"#8a968f","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":36,"rankSpacing":44,"padding":14,"htmlLabels":true}}}%%
 flowchart TD
-    SK["<b>progress-display</b><br/>the skill"]
+    SK["<b>abacus</b><br/>the skill"]
     AG["<b>Agent</b><br/>any host that loads skills"]
     RD["<b>Reader</b><br/>the user"]
 
@@ -85,7 +85,7 @@ flowchart TD
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"system-ui, -apple-system, Segoe UI, sans-serif","fontSize":"15px","actorBkg":"#e7eae8","actorBorder":"#8a968f","actorTextColor":"#1b221e","actorLineColor":"#c3cbc6","signalColor":"#5d6962","signalTextColor":"#1b221e","sequenceNumberColor":"#ffffff","noteBkgColor":"#f1f3f1","noteBorderColor":"#b7c0ba","noteTextColor":"#1b221e"},"sequence":{"mirrorActors":false,"messageMargin":24,"boxMargin":8,"actorMargin":40,"messageFontSize":15,"actorFontSize":15,"noteFontSize":14}}}%%
 sequenceDiagram
     autonumber
-    participant SK as progress-display
+    participant SK as abacus
     participant AG as Agent
     participant RD as Reader
     SK-)AG: rules, loaded for a status message
@@ -99,7 +99,7 @@ sequenceDiagram
 
 | Phase | Path |
 |---|---|
-| Decide, Build the block, Keep it true | `skills/progress-display/SKILL.md` |
+| Decide, Build the block, Keep it true | `skills/abacus/SKILL.md` |
 | Checks | `scripts/validate.py`, `tests/` |
 
 When the flow changes, the map changes in the same PR.
