@@ -104,4 +104,4 @@ sequenceDiagram
 
 When the flow changes, the map changes in the same PR.
 
-Updated 2026-11-29 · Abacus main d97cdba
+Updated 2026-11-29 · Abacus feat/rename-skill-abacus d7e8cc0
