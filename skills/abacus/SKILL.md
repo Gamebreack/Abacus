@@ -1,5 +1,5 @@
 ---
-name: progress-display
+name: abacus
 description: "End status messages with a progress block: a header bar plus a checklist of every item in the work list. Load it for any status message during multi-step work, including messages that ask a question or request approval, and whenever you report progress on a work list."
 ---
 
