@@ -78,7 +78,6 @@ git clone --branch v0.1.0 --depth 1 https://github.com/Gamebreack/Abacus.git
 
 It pairs well with `session-modes` ([Janus](https://github.com/Gamebreack/Janus)) and `item-report` ([Herald](https://github.com/Gamebreack/Herald)), but needs neither.
 
-
 ## Repository layout
 
 | Path | What |
