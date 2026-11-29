@@ -66,7 +66,7 @@ flowchart LR
 The skill follows the [Agent Skills](https://agentskills.io) format: a folder with a `SKILL.md`. Put `skills/progress-display/` wherever your host discovers skills, or give `SKILL.md` to an agent directly.
 
 ```bash
-git clone https://github.com/Gamebreack/Abacus.git
+git clone --branch v0.1.0 --depth 1 https://github.com/Gamebreack/Abacus.git
 # then copy or symlink Abacus/skills/progress-display into your host's skills directory
 ```
 
