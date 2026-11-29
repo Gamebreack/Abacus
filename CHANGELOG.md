@@ -5,4 +5,6 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
-- Repository scaffold; the skill is a stub.
+- Repository scaffold.
+- The `progress-display` skill: when to end a status message with a progress block, the header and checklist format, bar math, and the short-reply case.
+- Validator content check `bars`: every example header bar is 20 cells and matches its done/total and percent, with tests that prove it fails.
