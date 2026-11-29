@@ -134,7 +134,7 @@ def check_links(root: Path) -> list[str]:
                 errors.append(f"{rel}: broken link {target}")
     return errors
 
-BAR_RE = re.compile(r"(\d+)/(\d+) \S+ \[([^\]]*)\] (\d+)%")
+BAR_RE = re.compile(r"(\d+)/(\d+) \S+ \[([^\]]*)\] (\d+)% \u00b7 \S")
 CANDIDATE_RE = re.compile(r"^\s*\d+/\d+ \S+ \[", re.M)
 BAR_FILES = (SKILL, Path("README.md"))
 
