@@ -6,23 +6,7 @@ Abacus holds `progress-display`, an optional Agent Skill: it makes an agent end 
 
 ## What it does
 
-- **Every status message ends with the block**, including messages that ask a question or request approval.
-- **Header:** done/total with a scope word (steps, fixes, items), a fixed-width 20-cell bar, the percent, and the current state.
-- **Checklist:** one line per item, `✓` done, `●` in progress or waiting, `○` not started.
-- **Short replies:** a very short reply with no work list carries the header line alone.
-
-Example (the skill defines the exact format and the bar math):
-
-```
-2/5 steps [████████░░░░░░░░░░░░] 40% · Editing files…
-  ✓ Read the request
-  ✓ Plan the change
-  ● Edit the files
-  ○ Run the checks
-  ○ Report the result
-```
-
-The path through these parts is drawn in [flow-map.md](flow-map.md).
+It ends each status message with a block: a header line with a 20-cell bar, then one checklist line per item. The exact format, bar math and short-reply case live in one place, [`skills/progress-display/SKILL.md`](skills/progress-display/SKILL.md); the path through them is drawn in [flow-map.md](flow-map.md).
 
 ## Install
 

@@ -64,3 +64,15 @@ class ContentTests(unittest.TestCase):
     def test_half_rounds_up(self):
         self.assertEqual(3, validate.half_up(1, 8, 20))
         self.assertEqual(13, validate.half_up(1, 8, 100))
+
+    def test_nonzero_done_with_zero_total_fails(self):
+        self.edit(SKILL, self.BAR, "1/0 steps [" + "\u2591" * 20 + "] 0%")
+        self.assertReports(validate.check_bars, "total is 0")
+
+    def test_zero_total_passes(self):
+        self.edit(SKILL, self.BAR, "0/0 steps [" + "\u2591" * 20 + "] 0%")
+        self.assertEqual([], self.errors(validate.check_bars))
+
+    def test_done_over_total_fails(self):
+        self.edit(SKILL, self.BAR, "7/6 steps [" + "\u2588" * 20 + "] 100%")
+        self.assertReports(validate.check_bars, "exceeds total")

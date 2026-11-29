@@ -5,7 +5,7 @@ Checks:
   frontmatter  SKILL.md has a name equal to its folder and a description; values are strict YAML
                (a plain scalar may not contain ": " or start with an indicator character).
   links        every relative Markdown link in tracked files resolves.
-  bars         every example header bar is 20 cells and matches its done/total and percent.
+  bars         every example header bar in SKILL.md is 20 cells and matches its done/total and percent.
 
 Usage: python3 scripts/validate.py [--root PATH]
 Exit status is 0 when every check passes, 1 otherwise.
@@ -144,7 +144,7 @@ def half_up(done: int, total: int, scale: int) -> int:
 def check_bars(root: Path) -> list[str]:
     """Every example header bar is 20 cells and matches its done/total and percent."""
     errors = []
-    for rel in (SKILL, Path("README.md")):
+    for rel in (SKILL,):
         bars = BAR_RE.findall(read(root, rel))
         if rel == SKILL and not bars:
             errors.append(f"{rel}: no example header bar found")
@@ -153,6 +153,12 @@ def check_bars(root: Path) -> list[str]:
             where = f"{rel}: {done}/{total}"
             if len(bar) != 20 or set(bar) - set("\u2588\u2591"):
                 errors.append(f"{where}: bar must be exactly 20 cells of \u2588 and \u2591")
+                continue
+            if total == 0 and done != 0:
+                errors.append(f"{where}: total is 0, so done must be 0")
+                continue
+            if done > total:
+                errors.append(f"{where}: done exceeds total")
                 continue
             filled = bar.count("\u2588")
             want = half_up(done, total, 20) if total else 0
