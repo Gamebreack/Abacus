@@ -4,12 +4,14 @@
 [![License: MIT](https://img.shields.io/github/license/Gamebreack/Abacus)](LICENSE)
 [![Validate](https://github.com/Gamebreack/Abacus/actions/workflows/validate.yml/badge.svg)](https://github.com/Gamebreack/Abacus/actions/workflows/validate.yml)
 
-Abacus holds `progress-display`, an optional Agent Skill for long, multi-step agent work, where it is easy to lose track of where the whole job stands. The agent ends every status message with a small progress block, so one glance at the bottom of the message tells you how far along things are and what is still open.
+Abacus holds `progress-display`, an optional Agent Skill for long, multi-step agent work, where it is easy to lose track of where the whole job stands. During multi-step work the agent ends every status message with a small progress block, so one glance at the bottom of the message tells you how far along things are and what is still open.
+
+> **Status:** v0.1.0 is the first release. See [CHANGELOG.md](CHANGELOG.md).
 
 ## What you get
 
 - **The whole job at a glance**: the full work list, not just the step the agent is on right now.
-- **Always in the same place**: the block closes every status message, including ones that ask a question or need your approval.
+- **Always in the same place**: during multi-step work the block closes every status message, including ones that ask a question or need your approval.
 - **Honest progress**: the block mirrors the real state of the work, so it does not drift or overstate.
 - **A stable list**: items keep their order from turn to turn, and changes to the list are called out.
 - **Not a tracker**: it never replaces your backlog, issue tracker or plan.
@@ -53,7 +55,6 @@ flowchart LR
     classDef p1 fill:#dbe8f6,stroke:#4a7fb5,color:#1b221e
     classDef p2 fill:#fbefd2,stroke:#c3962c,color:#1b221e
     classDef p3 fill:#d8eee2,stroke:#3f8f68,color:#1b221e
-    classDef p4 fill:#e7def4,stroke:#7a5aa6,color:#1b221e
     class M,B p1
     class H,C p2
     class U p3
@@ -73,11 +74,10 @@ git clone https://github.com/Gamebreack/Abacus.git
 
 [multi-agent-orchestration](https://github.com/Gamebreack/multi-agent-orchestration) (MAO) `mao-setup` offers the skill as an optional y/N install, like its other optional skills, once [PR #17](https://github.com/Gamebreack/multi-agent-orchestration/pull/17) there is merged. Until then, copy it by hand as above.
 
+## Works well with
+
 It pairs well with `session-modes` ([Janus](https://github.com/Gamebreack/Janus)) and `item-report` ([Herald](https://github.com/Gamebreack/Herald)), but needs neither.
 
-## Status
-
-v0.1.0 is the first release. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Repository layout
 

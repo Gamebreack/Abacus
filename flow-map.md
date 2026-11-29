@@ -4,7 +4,7 @@ The path through the `progress-display` skill, from A (agent has a status to sen
 
 Renders on GitHub and claude.ai; VS Code needs a Mermaid extension.
 
-> **Status:** reviewed by a fresh agent; not rendered. Every stage below exists in `skills/progress-display/SKILL.md`. There is no code to run: the skill is instructions the agent follows. First release: v0.1.0. `mao-setup` offers it as an optional skill once that change lands in MAO; until then, installing it is a manual copy.
+> **Status:** reviewed by a fresh agent; not rendered. Every stage below exists in `skills/progress-display/SKILL.md`. First release: v0.1.0. `mao-setup` offers it as an optional skill once that change lands in MAO; until then, installing it is a manual copy.
 > Lines: solid = exists · red dashed or red band = missing · dotted = optional or read-only · "no code yet" (or "not described") box = missing stage · grey = outside the target · light grey dashed box = side path
 
 ## 1. What happens
