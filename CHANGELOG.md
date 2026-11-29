@@ -12,7 +12,7 @@ First release.
 - **The `progress-display` skill:** ends each status message during multi-step work with a progress block: a header with a 20-cell bar, percent and current state, then a checklist of every item.
 - **Validator content check `bars`:** every example header bar in the skill is 20 cells, rounds halves up, and matches its done/total and percent; `0/0` is the only zero-total form.
 - **Repository tooling:** standard-library validator (frontmatter, links and the content check) with tests, pre-commit and push hooks (secret scan, `.env` and home-path guards, doc line limits), and a SHA-pinned CI workflow.
-- **Docs:** README with a diagram and a sample, `flow-map.md`, CONTRIBUTING, SECURITY and issue and pull request templates.
+- **Docs:** README with a diagram and a sample, `flow-map.md`, CONTRIBUTING, SECURITY, the MIT LICENSE, and issue and pull request templates.
 
 [Unreleased]: https://github.com/Gamebreack/Abacus/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/Gamebreack/Abacus/releases/tag/v0.1.0
