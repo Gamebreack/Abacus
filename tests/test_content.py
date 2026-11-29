@@ -76,3 +76,29 @@ class ContentTests(unittest.TestCase):
     def test_done_over_total_fails(self):
         self.edit(SKILL, self.BAR, "7/6 steps [" + "\u2588" * 20 + "] 100%")
         self.assertReports(validate.check_bars, "exceeds total")
+
+    README = validate.Path("README.md")
+
+    def readme_bar(self):
+        text = (self.root / self.README).read_text(encoding="utf-8")
+        return validate.BAR_RE.search(text).group(0)
+
+    def test_readme_sample_drift_fails(self):
+        bar = self.readme_bar()
+        self.edit(self.README, bar, bar.replace("57%", "58%"))
+        self.assertReports(validate.check_bars, "README.md: 4/7: expected 57%")
+
+    def test_readme_malformed_header_fails(self):
+        bar = self.readme_bar()
+        self.edit(self.README, bar, bar.replace(" 57%", " 57"))
+        self.assertReports(validate.check_bars, "header-like line")
+
+    def test_readme_sample_removed_fails(self):
+        self.edit(self.README, self.readme_bar(), "Sample removed.")
+        self.assertReports(validate.check_bars, "README.md: no example header bar found")
+
+    def test_missing_state_suffix_fails(self):
+        text = (self.root / self.README).read_text(encoding="utf-8")
+        line = next(l for l in text.splitlines() if validate.BAR_RE.search(l))
+        self.edit(self.README, line, line[: line.index("%") + 1])
+        self.assertReports(validate.check_bars, "header-like line")

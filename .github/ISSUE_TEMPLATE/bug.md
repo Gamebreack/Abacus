@@ -7,8 +7,10 @@ labels: ""
 **What was run**
 <!-- The prompt or command, and the context involved. -->
 
-**Host and version**
-<!-- Host name and version, and the Abacus version. -->
+**Host** (name and version)
+
+**Abacus version**
+<!-- For example v0.1.0. -->
 
 **Expected**
 
